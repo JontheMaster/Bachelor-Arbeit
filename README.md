@@ -10,15 +10,17 @@ Die Arbeit entwirft einen Prototyp, mit dem ehrenamtliche Trainerinnen und Train
 
 ## Was auf der Website zu finden ist
 
-- Rahmen der Arbeit, Forschungsfrage und Aufbau mit Seitenzahlen
-- Problemstellung mit Argumentationskette, Interviewbefunden und Vergleich bestehender Angebote
+- Rahmen der Arbeit, Forschungsfrage und ein Kapitel-Explorer mit Unterkapiteln und Seitenzahlen
+- Problemstellung mit Schätzfragen zu den Studienzahlen, Argumentationskette und Interviewbefunden
+- „Wo liegt die Grenze?“: neun Merkmale aus den Szenarien selbst einordnen und mit der Arbeit vergleichen
+- Lückenfinder: Kriterien wählen und sehen, welches der bestehenden Angebote übrig bleibt
 - Vorgehen mit Zeitleiste von Juli bis Oktober 2026
-- Konzept: Lernziel, Gestaltungsprinzipien, sechs Grundfunktionen
-- Stakeholder, Personas und Nutzungsszenario
-- User Storys, Use Case, alle 28 Anforderungen mit Filter nach Art, Priorität, Grundfunktion und Quelle, dazu die Zielkonflikte
-- Aktivitätsdiagramm und ein interaktives Klassendiagramm, das auch die Entwicklung seit dem ersten Entwurf zeigt
-- Die drei ausgearbeiteten Szenarien zum Durchspielen, der Szenarienbestand und die Wireframes
-- Rückblick mit Entscheidungen, Stolpersteinen und Diskussion
+- Konzept: Lernziel, Gestaltungsprinzipien und ein Herleitungs-Explorer vom Befund (Tab. 4) über die Grundfunktion zur Anforderung
+- Stakeholder, Personas und das Nutzungsszenario zum Abspielen
+- User Storys, Use Case, alle 28 Anforderungen mit Filter, die Zielkonflikte und ein Simulator zu Austausch gegen Anonymität
+- Das Aktivitätsdiagramm zum Durchklicken und ein interaktives Klassendiagramm, das auch die Entwicklung seit dem ersten Entwurf zeigt
+- Die drei ausgearbeiteten Szenarien zum Durchspielen, der Szenarienbestand und die Wireframes mit anklickbaren Markierungen
+- Rückblick mit Konzept-Zeitmaschine, Entscheidungen, Stolpersteinen und Diskussion
 - Alle 28 Quellen nach Erscheinungsjahr und Strang, mit Verweis auf die Anforderungen, die sich auf sie stützen
 
 ## Aufbau des Repositorys
@@ -38,6 +40,7 @@ Geändert werden die Dateien in `_src/`, nicht `index.html`:
 - `page.html`: Inhalt und Struktur der Seite
 - `data.js`: Anforderungen, User Storys, Klassen, Szenarien, Quellen und weitere Daten
 - `app.js`: Interaktion (Szenario-Player, Klassendiagramm, Filter, Quellenkarte)
+- `interactive.js`: weitere interaktive Elemente (Kapitel-Explorer, Schätzfragen, Einordnen, Lückenfinder, Herleitung, Simulator, Ablauf, Wireframe-Markierungen, Zeitmaschine); `build.py` setzt die Datei in `app.js` ein
 - `style.css`: Gestaltung, helles und dunkles Farbschema
 - `img/`: Abb. 1 bis 3 aus der Arbeit
 - `fonts/`: Big Shoulders Display und Atkinson Hyperlegible (SIL Open Font License, siehe `fonts/OFL.txt`)
