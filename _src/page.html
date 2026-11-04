@@ -47,6 +47,7 @@
 </header>
 
 <nav class="nav" aria-label="Abschnitte">
+  <div class="readbar" id="readbar" aria-hidden="true"></div>
   <div class="wrap">
     <a class="brand" href="#top">Prävention im Trainingsalltag</a>
     <ul id="navlist">
@@ -94,9 +95,9 @@
     </div>
 
     <div class="chapters">
-      <p class="label" style="margin-bottom:.6rem">So verteilen sich die 56 Seiten Textteil (S. 4 bis 59)</p>
+      <p class="label" style="margin-bottom:.6rem">So verteilen sich die 56 Seiten Textteil (S. 4 bis 59) · Kapitel antippen zum Aufklappen</p>
       <div class="chbar" id="chbar"></div>
-      <div class="chlegend" id="chlegend"></div>
+      <div class="card chpanel" id="chpanel" aria-live="polite"></div>
       <p class="note" style="margin-top:.75rem">Dazu kommen Literatur-, Abbildungs- und Tabellenverzeichnis sowie zehn Anhänge ab S. 65: zwei Interviewtranskripte, zwei Personas, Nutzungsszenario, Use Case, Klassentabelle und drei Szenarien.</p>
     </div>
   </div>
@@ -111,10 +112,10 @@
       <p>Sexualisierte Gewalt im Sport ist gut untersucht, und viele Vereine haben inzwischen ein Schutzkonzept. Woran es hakt, ist der Weg vom Papier in die Kabine.</p>
     </div>
 
-    <div class="stats">
-      <div class="stat"><b>37,6&nbsp;%</b><p>Lebenszeitprävalenz sexualisierter Gewalt unter 1.529 befragten Athletinnen und Athleten, davon 11,2&nbsp;% schwere Formen. <span class="cite">Ohlert et al., 2018, S. 60, 63</span></p></div>
-      <div class="stat"><b>81&nbsp;%</b><p>der Täterinnen und Täter waren erwachsene Betreuungspersonen, etwa Trainer, Physiotherapeuten oder Funktionäre. <span class="cite">Ohlert et al., 2018, S. 63</span></p></div>
-      <div class="stat"><b>≈&nbsp;10&nbsp;%</b><p>der befragten Vereine hatten Ansprechpersonen oder Schulungen, 31&nbsp;% überhaupt einen Ehrenkodex. <span class="cite">Hartmann-Tews et al., 2016; zitiert nach Rulofs, 2024, S. 137</span></p></div>
+    <div id="schaetzen">
+      <h3 class="sub">Schätz mal</h3>
+      <p class="sub-lede">Bevor die Zahlen kommen: Wie schätzt du die Lage ein? Schieb den Regler und lös auf.</p>
+      <div class="guess" id="guess"></div>
     </div>
 
     <div class="block">
@@ -137,7 +138,14 @@
       </blockquote>
     </div>
 
-    <div class="block">
+    <div class="block" id="grenze">
+      <h3 class="sub">Wo liegt die Grenze?</h3>
+      <p class="sub-lede">Neun Merkmale aus den drei ausgearbeiteten Szenarien. Ordne jedes ein, so wie es der Prototyp am Ende eines Szenarios tut, und vergleich dann mit der Einordnung in der Arbeit. Es gibt keine Punkte.</p>
+      <div class="sort" id="sort"></div>
+      <div class="sortbar" id="sortbar"></div>
+    </div>
+
+    <div class="block" id="perspektiven">
       <h3 class="sub">Zwei Perspektiven auf denselben Verein</h3>
       <p class="sub-lede">Im Juli 2026 habe ich zwei leitfadengestützte Experteninterviews geführt. Zwei Befragte sind keine repräsentative Erhebung, aber sie zeigen zwei Blickwinkel auf denselben Trainingsbetrieb.</p>
       <div class="voices">
@@ -172,9 +180,15 @@
       </div>
     </div>
 
-    <div class="block">
-      <h3 class="sub">Drei Angebote, drei andere Ausschnitte</h3>
-      <p class="sub-lede">Im deutschsprachigen Raum gibt es drei digitale, teils spielerische Angebote zur Prävention im Vereinssport. Keines richtet sich an Erwachsene, die in ihrer Aufsichtsrolle mehrdeutige Situationen allein und flexibel üben wollen.</p>
+    <div class="block" id="angebote">
+      <h3 class="sub">Der Lückenfinder</h3>
+      <p class="sub-lede">Im deutschsprachigen Raum gibt es drei digitale, teils spielerische Angebote zur Prävention im Vereinssport. Wähle, was ein Instrument für ehrenamtliche Trainerinnen und Trainer können muss, und sieh, was übrig bleibt.</p>
+      <div class="crit" id="crit" role="group" aria-label="Kriterien wählen"></div>
+      <p class="gapmsg" id="gapmsg" aria-live="polite"></p>
+      <div class="offers" id="offers"></div>
+      <p class="note" style="margin-top:.75rem">Einordnung nach Kapitel 3.5, vereinfacht. „Teilweise“ heißt: trifft nur für einen Teil des Angebots zu.</p>
+      <details class="more">
+        <summary>Der ausführliche Vergleich als Tabelle</summary>
       <div class="cmp-wrap">
         <table class="cmp">
           <thead><tr>
@@ -193,6 +207,7 @@
           </tbody>
         </table>
       </div>
+      </details>
     </div>
 
     <div class="block">
@@ -322,9 +337,9 @@
     </div>
 
     <div class="block">
-      <h3 class="sub">Sechs Grundfunktionen</h3>
-      <p class="sub-lede">Aus Prinzipien und Befunden folgen sechs Grundfunktionen (GF). Die Nummern stehen in der Anforderungstabelle in der Spalte GF.</p>
-      <div class="gfs" id="gfs"></div>
+      <h3 class="sub">Sechs Grundfunktionen, vom Befund zur Anforderung</h3>
+      <p class="sub-lede">Tab. 4 der Arbeit zeigt, aus welchen Befunden jede Grundfunktion (GF) folgt, Tab. 6 und 7, welche Anforderungen daraus werden. Wähle eine Grundfunktion und verfolge die Kette.</p>
+      <div class="hx" id="hx"></div>
     </div>
 
     <div class="block">
@@ -379,6 +394,7 @@
     <div class="block">
       <h3 class="sub">Ein Abend mit Thomas</h3>
       <p class="sub-lede">Das Nutzungsszenario aus Anhang 5 zeigt, wann der Prototyp überhaupt geöffnet wird: anlassbezogen, ungeplant und ohne anleitende Person.</p>
+      <div class="storybar" id="storybar"></div>
       <ol class="story" id="story"></ol>
     </div>
   </div>
@@ -433,6 +449,21 @@
       <h3 class="sub">Wo sich Anforderungen widersprechen</h3>
       <p class="sub-lede">Nicht alle Anforderungen lassen sich zugleich vollständig erfüllen. Zwei Zielkonflikte löst schon Kapitel 4.6, die übrigen tauchen im Verein oder in der Diskussion auf. Offengelegt werden sie, damit die Abwägung nachvollziehbar bleibt (Glinz et al., 2024, S. 114–115).</p>
       <div class="conflicts" id="conflicts"></div>
+      <div class="sim card" id="sim">
+        <div class="sim-head">
+          <span class="label">Zum Ausprobieren · Austausch gegen Anonymität</span>
+          <h4>Ab wann verrät ein Prozentwert eine Person?</h4>
+          <p>Der Einschätzungsspiegel zeigt, wie sich die übrigen Nutzenden entschieden haben (F10). Niemand soll dabei erkennbar sein (NF04). Stell ein, wie viele andere einen Entscheidungspunkt schon bearbeitet haben und ab welcher Mindestanzahl Anteile erscheinen (F11).</p>
+        </div>
+        <div class="sim-ctrl">
+          <label for="simN">Entscheidungen anderer <output id="simNo">3</output></label>
+          <input type="range" id="simN" min="1" max="30" value="3">
+          <label for="simK">Mindestanzahl <output id="simKo">1</output></label>
+          <input type="range" id="simK" min="1" max="15" value="1">
+        </div>
+        <div class="sim-out" id="simOut" aria-live="polite"></div>
+        <p class="note">Beispielverteilung, keine echten Daten. Den Schwellenwert legt die Arbeit bewusst nicht fest, er hängt vom Nutzungsaufkommen im Verein ab (Kap. 6).</p>
+      </div>
     </div>
   </div>
 </section>
@@ -446,23 +477,23 @@
       <p>Zwei UML-Modelle machen das Konzept prüfbar: ein Aktivitätsdiagramm für den Ablauf eines Szenarios und ein konzeptionelles Klassendiagramm für seine fachlichen Bestandteile. Notation in Anlehnung an Glinz et al. (2024).</p>
     </div>
 
-    <div class="flowgrid">
-      <figure class="fig">
-        <div class="paper"><img src="__ABB1__" alt="UML-Aktivitätsdiagramm eines Szenariodurchlaufs: Ausgangssituation, wiederholte Entscheidungspunkte mit optionaler Rückmeldung, Auswertung der Merkmale, Anteile anderer oder Hinweis, Ansprechpersonen, Abschluss." width="1298" height="1674"></div>
-        <figcaption><b>Abb. 1</b>Szenariodurchlauf als UML-Aktivitätsdiagramm, Notation in Anlehnung an Glinz, van Loenhoud, Staal und Bühne (2024, S. 70–71)</figcaption>
-      </figure>
-      <div>
-        <h3 class="sub">So liest man den Ablauf</h3>
-        <ul class="reads">
-          <li><b>Die Schleife ist die Wiederholung.</b>Nach jedem Entscheidungspunkt führt der Ablauf zum Verzweigungsknoten darüber zurück, bis kein weiterer Punkt folgt.</li>
-          <li><b>Von den Optionen geht keine eigene Kante aus.</b>Das ist Absicht. Wie es weitergeht, hängt nicht an der Wahl (F05). Situationen entwickeln sich auch dann weiter, wenn angemessen gehandelt wurde, und Täter ziehen sich bei Widerstand zurück, ohne aufzuhören.</li>
-          <li><b>Rückmeldung nur auf Abruf.</b>Wer keine öffnet, bekommt trotzdem die Auswertung am Ende. Was im Ernstfall gebraucht wird, steht immer da.</li>
-          <li><b>Zwei Abweichungen.</b>Die Unterbrechung speichert den Fortschritt (F12). Liegen zu wenige Entscheidungen anderer vor, erscheint statt der Anteile ein Hinweis (F11).</li>
-        </ul>
+    <div id="ablauf">
+      <h3 class="sub">Ein Durchlauf zum Durchklicken</h3>
+      <p class="sub-lede">Abb. 1 als Spielbrett: Der Punkt läuft durch das Aktivitätsdiagramm. An jeder Verzweigung entscheidest du, wie es weitergeht, rechts steht, was der Prototyp in diesem Moment tut.</p>
+      <div class="fl-bar"><button type="button" class="fbtn" id="flOrig" aria-pressed="false">Originalabbildung (Abb. 1)</button></div>
+      <div class="fl">
+        <div class="fl-stage" id="flStage"></div>
+        <aside class="card fl-panel" id="flPanel" aria-live="polite"></aside>
+      </div>
+      <div class="fl-orig" id="flOrigBox" hidden>
+        <figure class="fig">
+          <div class="paper"><img src="__ABB1__" alt="UML-Aktivitätsdiagramm eines Szenariodurchlaufs: Ausgangssituation, wiederholte Entscheidungspunkte mit optionaler Rückmeldung, Auswertung der Merkmale, Anteile anderer oder Hinweis, Ansprechpersonen, Abschluss." width="1298" height="1674"></div>
+          <figcaption><b>Abb. 1</b>Szenariodurchlauf als UML-Aktivitätsdiagramm, Notation in Anlehnung an Glinz, van Loenhoud, Staal und Bühne (2024, S. 70–71)</figcaption>
+        </figure>
       </div>
     </div>
 
-    <div class="block">
+    <div class="block" id="klassen">
       <h3 class="sub">Das Klassendiagramm zum Anklicken</h3>
       <p class="sub-lede">13 Klassen in drei Bereichen. Wähle eine Klasse, um ihre Beziehungen, Attribute und Anforderungen zu sehen. Mit „Entwicklung zeigen“ erscheint, was sich seit dem Entwurf vom 27.08. geändert hat.</p>
       <div class="cd-bar" id="cdbar"></div>
@@ -533,19 +564,15 @@
       </div>
     </div>
 
-    <div class="block">
+    <div class="block" id="oberflaeche">
       <h3 class="sub">Die Oberfläche</h3>
+      <p class="sub-lede">Abb. 3 zeigt drei Smartphone-Ansichten: Übersicht, Entscheidungspunkt und Auswertung. Tipp auf die Nummern, um zu sehen, welche Anforderung hinter einem Element steckt.</p>
       <div class="wire">
         <figure class="fig">
-          <div class="paper"><img src="__ABB3__" alt="Wireframes von drei Smartphone-Ansichten: Übersicht mit Szenarienliste, Entscheidungspunkt mit drei Optionen und aufklappbarer Rückmeldung, Auswertung mit Merkmalen nach Ampelstufe, Einschätzungsspiegel und Ansprechpersonen." width="2584" height="1872"></div>
+          <div class="paper"><div class="hs-wrap" id="hsWrap"><img src="__ABB3__" alt="Wireframes von drei Smartphone-Ansichten: Übersicht mit Szenarienliste, Entscheidungspunkt mit drei Optionen und aufklappbarer Rückmeldung, Auswertung mit Merkmalen nach Ampelstufe, Einschätzungsspiegel und Ansprechpersonen." width="2584" height="1872"></div></div>
           <figcaption><b>Abb. 3</b>Wireframes des Prototyps, Detaillierungsgrad in Anlehnung an Glinz, van Loenhoud, Staal und Bühne (2024, S. 82). Sie zeigen, was auf welcher Ansicht steht und in welcher Reihenfolge es gelesen wird, nicht das fertige Aussehen.</figcaption>
         </figure>
-        <ol>
-          <li><b>Übersicht</b><p>Der Einstieg. Szenarien mit Themenfeld und Kurzbeschreibung, frei wählbar. Begonnene Durchläufe stehen oben, abgeschlossene bleiben sichtbar und lassen sich neu starten.</p></li>
-          <li><b>Entscheidungspunkt</b><p>Oben die Rahmenangaben der Ausgangssituation, darunter Situationstext, Leitfrage und genau drei Optionen. Die fachliche Rückmeldung klappt unterhalb der Optionen auf.</p></li>
-          <li><b>Auswertung</b><p>Erst die Einordnung der Situationsmerkmale, dann der Einschätzungsspiegel zu den Antworten anderer, zuletzt die Ansprechpersonen des Vereins mit Kontaktweg.</p></li>
-          <li><b>Fußzeile</b><p>Der Zugang zur offiziellen Beratungsstelle liegt auf jeder Ansicht unten.</p></li>
-        </ol>
+        <ol class="hs-list" id="hsList"></ol>
       </div>
     </div>
   </div>
@@ -560,8 +587,14 @@
       <p>Was sich unterwegs geändert hat, wo ich gestolpert bin und was die Arbeit am Ende beantwortet.</p>
     </div>
 
-    <h3 class="sub">Entscheidungen, die das Konzept verändert haben</h3>
-    <div class="dec" id="decisions"></div>
+    <h3 class="sub">Die Konzept-Zeitmaschine</h3>
+    <p class="sub-lede">Zieh den Regler durch die Wochen von August bis zur Abgabe und sieh, wie sich das Konzept verändert hat.</p>
+    <div class="card tm" id="tm"></div>
+
+    <div class="block">
+      <h3 class="sub">Entscheidungen, die das Konzept verändert haben</h3>
+      <div class="dec" id="decisions"></div>
+    </div>
 
     <div class="block">
       <h3 class="sub">Stolpersteine</h3>

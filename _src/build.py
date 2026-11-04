@@ -65,7 +65,8 @@ def fill(text):
 
 css = font_css() + "\n" + (SRC / "style.css").read_text(encoding="utf-8")
 body = (SRC / "page.html").read_text(encoding="utf-8")
-js = (SRC / "data.js").read_text(encoding="utf-8") + "\n" + (SRC / "app.js").read_text(encoding="utf-8")
+app = (SRC / "app.js").read_text(encoding="utf-8").replace("/*@@INTERACTIVE@@*/", (SRC / "interactive.js").read_text(encoding="utf-8"))
+js = (SRC / "data.js").read_text(encoding="utf-8") + "\n" + app
 
 # Artifact-Fassung: ohne doctype/html/head/body, der Viewer ergänzt das Gerüst
 artifact = fill(

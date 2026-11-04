@@ -336,3 +336,111 @@ const SOURCES = [
   {k:"Tolks et al.", y:2020, s:"sg", ty:"Zeitschrift", au:"Tolks, D., Lampert, C., Dadaczynski, K., Maslon, E., Paulus, P. & Sailer, M.", ti:"Spielerische Ansätze in Prävention und Gesundheitsförderung: Serious Games und Gamification", ve:"Bundesgesundheitsblatt, 63, 698–707", ro:"Die vier Kriterien für Serious Games, die Selbstbestimmungstheorie und das Risiko, dass Spielelemente den Inhalt überlagern.", r:["F02","NF10"], via:"Tolks & Lampert (2016), Sailer (2016), Ryan & Deci (2000), Werbach & Hunter (2012), Landers & Landers (2014), Lu & Kharrazi (2018)"},
   {k:"Wouters et al.", y:2013, s:"sg", ty:"Zeitschrift", au:"Wouters, P., van Nimwegen, C., van Oostendorp, H. & van der Spek, E. D.", ti:"A meta-analysis of the cognitive and motivational effects of serious games", ve:"Journal of Educational Psychology, 105, 249–265", ro:"Besserer Lernerfolg, aber keine höhere Motivation. Spielen in Gruppen etwa dreifach vorteilhafter, schematisch schlägt realistisch.", r:["F10","NF07"]}
 ];
+
+/* ---------- Daten für die interaktiven Elemente ---------- */
+
+/* Inhaltsverzeichnis mit Seitenzahlen (finale Fassung) */
+const TOC = {
+  "1": {s:"Wie verbreitet sexualisierte Gewalt im Sport ist, warum Vereine dafür schlecht aufgestellt sind und was das im Post SV bedeutet. Am Ende steht die Forschungsfrage.", href:"#problem", sub:[]},
+  "2": {s:"Ziel ist ein Konzept für einen Prototyp, keine fertige Anwendung. Zielgruppe sind erwachsene Ehrenamtliche, verortet auf der Präventionsebene.", href:"#ueberblick", sub:[]},
+  "3": {s:"Forschungsstand zu sexualisierter Gewalt und Prävention, die Bedarfsanalyse aus den Interviews, Serious Games, Gamification und drei bestehende Angebote.", href:"#problem", sub:[
+    ["3.1","Sexualisierte Gewalt im organisierten Sport","7","#problem"],["3.1.1","Begriffsbestimmung und Abgrenzung","7"],["3.1.2","Erscheinungsformen und Risikofaktoren","8"],["3.1.3","Grooming und Täterstrategien","9"],["3.1.4","Präventionsansätze und ihre Grenzen","11"],
+    ["3.2","Ausgangslage und Bedarf im Post SV Nürnberg","13","#perspektiven"],["3.3","Digitale Lernformate und Serious Games","16","#konzept"],["3.4","Gamification im Bildungsbereich","19","#konzept"],
+    ["3.5","Bestehende Spiele und Projekte","21","#angebote"],["3.5.1","„Uuugh – Falsches Spiel“","22"],["3.5.2","3D-Online-Simulation","25"],["3.5.3","„Safe Clubs“","26"],["3.5.4","Zusammenfassende Einordnung","27"]]},
+  "4": {s:"Vom Vorgehen über Stakeholder, Personas und Gestaltungsprinzipien bis zu User Storys, Use Case und 28 priorisierten Anforderungen.", href:"#vorgehen", sub:[
+    ["4.1","Methodisches Vorgehen im Überblick","28","#vorgehen"],["4.2","Stakeholderanalyse","31","#zielgruppe"],["4.3","Personas und Nutzungsszenario","34","#zielgruppe"],
+    ["4.4","Gestaltungsansatz und Grundfunktionen","35","#konzept"],["4.4.1","Leitende Gestaltungsprinzipien","35"],["4.4.2","Gestaltungsgrundlagen im Überblick","37"],["4.4.3–4.4.8","Grundfunktionen 1 bis 6","39–41"],
+    ["4.5","Use Cases und User Storys","42","#anforderungen"],["4.6","Anforderungen und Priorisierung","44","#anforderungsliste"]]},
+  "5": {s:"Was daraus wird: Konzeptüberblick, Ablauf- und Klassendiagramm, Szenarien und Oberfläche.", href:"#modelle", sub:[
+    ["5.1","Konzeptüberblick","48","#konzept"],["5.2","Ablaufmodellierung eines Szenariodurchlaufs","49","#ablauf"],["5.3","Konzeptionelles Klassendiagramm","50","#klassen"],
+    ["5.4","Ausgestaltung der Szenarien und Reflexionsimpulse","52","#szenarien"],["5.5","Oberflächenkonzeption des Prototyps","54","#oberflaeche"]]},
+  "6": {s:"Was das Konzept leistet, wo seine Grenzen liegen und was der Post SV als Nächstes tun kann.", href:"#rueckblick", sub:[]},
+  "7": {s:"Die Antwort auf die Forschungsfrage auf zwei Seiten, mit dem Satz, der am Ende dieser Seite steht.", href:"#rueckblick", sub:[]}
+};
+
+/* Schätzfragen (Kap. 1) */
+const GUESS = [
+  {q:"Wie viel Prozent der Täterinnen und Täter waren erwachsene Betreuungspersonen wie Trainer, Physiotherapeuten oder Funktionäre?", v:81, d:"81 %", t:"Prävention muss deshalb bei den Erwachsenen ansetzen, die den Trainingsalltag gestalten.", src:"Ohlert et al., 2018, S. 63"},
+  {q:"Wie viel Prozent der befragten Athletinnen und Athleten haben im Lauf ihres Lebens im Sport sexualisierte Gewalt erlebt?", v:37.6, d:"37,6 %", t:"Davon 11,2 % in schweren Formen. Befragt wurden 1.529 Athletinnen und Athleten.", src:"Ohlert et al., 2018, S. 60, 63"},
+  {q:"Wie viel Prozent der befragten Sportvereine hatten überhaupt einen Ehrenkodex?", v:31, d:"31 %", t:"Ansprechpersonen oder Schulungen gab es sogar nur bei rund einem Zehntel.", src:"Hartmann-Tews et al., 2016; zitiert nach Rulofs, 2024, S. 137"}
+];
+
+/* Einsortieren: Merkmale aus den drei Szenarien (Anhang 8 bis 10) */
+const SORT = [
+  {t:"Eine erwachsene Person hält sich ohne Aufgabe im Raum auf, während Kinder sich umziehen.", l:"warn", s:"s1", e:1},
+  {t:"Ein Kind dreht sich beim Umziehen zur Wand.", l:"ok", s:"s1", e:1},
+  {t:"Die Halle wird während eines Einzeltrainings abgeschlossen.", l:"crit", s:"s2", e:0},
+  {t:"Eine trainierende Person nimmt Anteil an der Lebenssituation eines Spielers.", l:"ok", s:"s3", e:1},
+  {t:"Eine Einheit außerhalb der regulären Trainingszeit wird verabredet.", l:"warn", s:"s2", e:1},
+  {t:"Ein Kind wird gebeten, etwas davon für sich zu behalten.", l:"crit", s:"s3", e:0},
+  {t:"Hilfestellung mit Körperkontakt ist für den Bewegungsablauf nötig.", l:"ok", s:"s2", e:1},
+  {t:"Ein einzelnes Kind erhält Geschenke und Einladungen, die die anderen nicht bekommen.", l:"warn", s:"s3", e:1},
+  {t:"In der Umkleide werden Fotos oder Videos aufgenommen.", l:"crit", s:"s1", e:0}
+];
+
+/* Lückenfinder: Einordnung nach Kapitel 3.5, vereinfacht. y = ja, p = teilweise, n = nein */
+const CRITERIA = [
+  {id:"trainer", t:"für Trainerinnen und Trainer gedacht"},
+  {id:"allein", t:"allein und im eigenen Tempo nutzbar"},
+  {id:"spiel", t:"spielerisch oder szenariobasiert"},
+  {id:"mehrdeutig", t:"übt das Einordnen mehrdeutiger Situationen"},
+  {id:"hürde", t:"ohne Termin, Gruppe oder Lizenz"},
+  {id:"evaluiert", t:"Wirksamkeit untersucht"}
+];
+const OFFERS = [
+  {t:"Uuugh – Falsches Spiel", w:"Universitätsklinikum Ulm", c:{trainer:["n","Richtet sich an Vereinsmitglieder als potenziell Betroffene oder Beobachtende."], allein:["y","Spielbar auf PC und mobil, im eigenen Tempo."], spiel:["y","2D-Simulation aus der Täterperspektive."], mehrdeutig:["p","Trainiert Mustererkennung, setzt aber erst ein, wenn Isolation und Geheimhaltung etabliert sind."], "hürde":["y","Kostenfrei zugänglich."], evaluiert:["p","Vorevaluation, Ergebnisse ausdrücklich vorläufig."]}},
+  {t:"3D-Online-Simulation", w:"Schirrmacher GmbH", c:{trainer:["y","Zielgruppen sind unter anderem Trainerinnen und Trainer."], allein:["n","Moderierte Gruppe, ein halber bis ganzer Tag."], spiel:["y","Kooperatives Planspiel gegen das Spiel."], mehrdeutig:["y","Beobachtungen werden auf einer Skala von grün bis rot eingestuft."], "hürde":["n","4 bis 24 Teilnehmende, kommerzielle Lizenz."], evaluiert:["n","Keine wissenschaftliche Evaluation veröffentlicht."]}},
+  {t:"Safe Clubs", w:"BMBF-Verbundprojekt", c:{trainer:["p","Ein Sensibilisierungs-Workshop richtet sich auch an Trainerinnen und Trainer, die Instrumente vor allem an Verantwortliche."], allein:["p","Online-Tools ja, die Workshops durch Fachpersonal nicht."], spiel:["n","Bewusst ohne spielerischen Zugang."], mehrdeutig:["n","Setzt auf Wissensvermittlung und strukturierte Verfahren."], "hürde":["p","Online-Tools frei, Workshops an Termine gebunden."], evaluiert:["n","Wirksamkeitsdaten werden nicht berichtet."]}},
+  {t:"Dieser Prototyp", w:"Konzept aus dieser Arbeit", me:true, c:{trainer:["y","Erwachsene, ehrenamtliche Trainerinnen und Trainer in ihrer Aufsichtsrolle."], allein:["y","Allein, freiwillig, höchstens fünf Minuten je Durchlauf."], spiel:["y","Lernformat mit Elementen des Serious-Game-Designs."], mehrdeutig:["y","Genau darauf zielt das Lernziel."], "hürde":["y","Im Browser, ohne Anmeldung."], evaluiert:["n","Ein Konzept, noch nicht erprobt."]}}
+];
+
+/* Tab. 4: Gestaltungsgrundlagen und Grundfunktionen */
+const TAB4 = [
+  {gf:"1", b:"Interaktivität und Multimodalität tragen einzeln zum Wissenszuwachs bei", q:"Ritterfeld et al., 2009, S. 694", e:"Interaktive Entscheidungsmöglichkeiten statt Wissensabfrage"},
+  {gf:"1", b:"Gelernt wird durch Bewältigen und Deuten, nicht durch Belohnen", q:"Ritterfeld & Weber, 2006; zitiert nach Breuer & Bente, 2010, S. 13", e:"Szenarienformat statt Quiz"},
+  {gf:"1", b:"Risikofelder im Sportverein und im Trainingsalltag", q:"Klein & Palzkill, 1998; zitiert nach Palzkill, 2021, S. 194; Schmitz et al., 2025, S. 78; Interview K; Interview T", e:"Risikofelder aus Literatur und Vereinspraxis für die inhaltliche Verankerung der Szenarien"},
+  {gf:"1", b:"Elternkommunikation gehört zu den kinderschutzrelevanten Situationen im Trainingsalltag", q:"Götzl et al., 2025, S. 277", e:"Elternkommunikation als eigener Situationstyp"},
+  {gf:"2", b:"Sexualisierte Gewalt liegt auf einem Kontinuum, dieselbe Handlung ist kontextabhängig zu deuten", q:"Brackenridge & Fasting, 2005, S. 3, 19", e:"Dreistufige Einordnung der Merkmale einer Situation statt einer Bewertung der eigenen Entscheidung"},
+  {gf:"2", b:"Eine Bewertung als richtig oder falsch wird abgelehnt; eingestuft werden die Beobachtungen, nicht die Reaktion darauf", q:"Interview K; Schirrmacher GmbH, o. J.", e:"Skala von unbedenklich über klärungsbedürftig bis grenzverletzend, in der Auswertung am Szenarioende"},
+  {gf:"3", b:"Hinweise zum Umgang mit Verdachtsmomenten lassen sich in Detektion, Schutz und Aktion gliedern", q:"Bittner et al., 2026, S. 337; Krauß et al., 2025, S. 13, 23", e:"Dreiteilige Rückmeldung, angepasst zu Erkennen, Absichern und Handeln"},
+  {gf:"3", b:"Trainerinnen und Trainer fürchten Falschbeschuldigung", q:"Brackenridge & Fasting, 2005, S. 19; Interview K", e:"„Absichern“ als Rückmeldungskategorie zeigt transparentes Handeln, das Vorwürfe gegen die eigene Person ausschließt"},
+  {gf:"3", b:"Fünf Leitlinien für den Verdachtsfall", q:"Palzkill, 2021, S. 198", e:"Bewertungsmaßstab für die Handlungsoptionen"},
+  {gf:"3", b:"Fünf Neutralisierungsstrategien behindern Prävention", q:"Klein & Palzkill, 1998; zitiert nach Palzkill, 2021, S. 196", e:"Vorlage für die ungünstigen Handlungsoptionen"},
+  {gf:"4", b:"Interaktivität erzeugt Selbstwirksamkeitserleben, wobei Anstrengung die Attraktivität nicht mindert, solange sie bewältigbar bleibt", q:"Breuer & Bente, 2010, S. 12–13", e:"Verzweigende Szenarien, Wiederholbarkeit, kein Abbruch bei ungünstiger Entscheidung"},
+  {gf:"4", b:"Beginnendes Grooming schreitet schleichend voran, täterische Personen ziehen sich bei Widerstand folgenlos zurück, ohne dass der Prozess endet", q:"Brackenridge & Fasting, 2005, S. 19; Palzkill, 2021, S. 194–195", e:"Fortgang der Situation unabhängig von der getroffenen Entscheidung"},
+  {gf:"5", b:"Spielen in Gruppen ist etwa dreifach vorteilhafter, ergänzende Methoden verstärken den Effekt", q:"Wouters et al., 2013, S. 256–260", e:"Abgleich der eigenen Einschätzung im Trainerteam"},
+  {gf:"5", b:"Reiner Wettbewerb kann sich ungünstig auf Motivation und Leistung auswirken", q:"Sailer & Homner, 2020, S. 99–101, 103", e:"Prozentuale Rückmeldung statt Punktestand oder Bestenliste"},
+  {gf:"6", b:"Zusatzwissen auf Abruf fördert selbstgesteuertes Lernen", q:"Breuer & Bente, 2010, S. 16", e:"Rückmeldung abrufbar; Ansprechpersonen, Beratungszugang und Auswertung ohne Anforderung sichtbar"},
+  {gf:"6", b:"Drei Eskalationsebenen möglicher Kontaktpersonen", q:"Schirrmacher GmbH, o. J.", e:"Ansprechpersonen des Vereins am Szenarioende"},
+  {gf:"6", b:"Dauerhaft sichtbarer Zugang zum Hilfetelefon", q:"Krauß et al., 2025, S. 20", e:"Möglicher Aufruf einer überregionalen offiziellen Beratungsstelle, die jederzeit erreichbar ist"},
+  {gf:"ü", b:"Über den Abbruch der Nutzung entscheidet die verfügbare Zeit, nicht die emotionale Belastung des Themas", q:"Stickel et al., 2025, S. 5; Interview K", e:"Geringer Zeitaufwand je Szenario, keine Zeitbegrenzung der Entscheidungen"},
+  {gf:"ü", b:"Textlastigkeit erzeugte bei einem Teil der Testpersonen Verständnisschwierigkeiten", q:"Bittner et al., 2026, S. 341", e:"Begrenzter Textumfang je Rückmeldungselement"}
+];
+const GF_REQS = {"1":["F01","F02","F03","F04"], "2":["F07"], "3":["F06"], "4":["F05","F13"], "5":["F10","F11"], "6":["F08","F09"], "ü":["NF01","NF02","NF06"]};
+
+/* Wireframe-Hotspots, Position in Prozent der Abbildung */
+const HOTSPOTS = [
+  {x:21, y:27, t:"Begonnene Durchläufe zuerst", d:"Wer unterbrochen hat, macht am zuletzt erreichten Punkt weiter. Der Fortschritt liegt auf dem Gerät.", r:["F12","F14"]},
+  {x:17, y:57, t:"Freie Auswahl nach Themenfeld", d:"Die Übersicht zeigt Themenfeld und Kurzbeschreibung, gewählt wird frei.", r:["F02"]},
+  {x:27, y:64, t:"Abgeschlossen, aber nicht abgehakt", d:"Bearbeitete Szenarien bleiben sichtbar und lassen sich neu starten. Ohne Punktestand und ohne Bestenliste.", r:["F13","F14"]},
+  {x:7.5, y:94.5, t:"Hilfe und Beratung", d:"Der Zugang zur offiziellen Beratungsstelle liegt in der Fußzeile jeder Ansicht.", r:["F09"]},
+  {x:49.5, y:10.2, t:"Fortschritt im Szenario", d:"Mehrere Entscheidungspunkte in fester Reihenfolge. Wie es weitergeht, hängt nicht an der Wahl.", r:["F03","F05"]},
+  {x:46, y:15.3, t:"Rahmenangaben oben", d:"Altersgruppe, Ort und Trainingsphase stehen vor dem Situationstext.", r:["F04"]},
+  {x:61, y:43, t:"Genau drei Optionen", d:"Keine davon offensichtlich falsch. Es gibt keine Zeitbegrenzung.", r:["F03","NF02"]},
+  {x:58, y:58, t:"Rückmeldung zum Aufklappen", d:"Erkennen, Absichern, Handeln. Sie erscheint erst, wenn man sie abruft.", r:["F06"]},
+  {x:88, y:36, t:"Merkmale nach Ampelstufe", d:"Auch nicht eingetretene Merkmale, gestrichelt. Eingeordnet wird die Situation, nicht die Entscheidung.", r:["F07"]},
+  {x:86, y:59, t:"Einschätzungsspiegel", d:"Anteil je Option aus dem Verein, ohne Rangfolge und ohne Namen, erst nach allen Rückmeldungen.", r:["F10","F11"]},
+  {x:83, y:70, t:"Ansprechpersonen im Verein", d:"Mit Namen und Kontaktweg, damit im Ernstfall niemand suchen muss.", r:["F08"]},
+  {x:75, y:88, t:"Nochmal", d:"Das Szenario neu starten, um die übrigen Optionen nachzulesen.", r:["F13"]}
+];
+
+/* Konzept-Zeitmaschine: Stand des Konzepts zu verschiedenen Zeitpunkten */
+const TM_STOPS = ["24.08.","25.08.","26./27.08.","01.09.","Anfang Sept.","Abgabe"];
+const TM_ROWS = [
+  {k:"Rückmeldung gegliedert in", v:[[0,"Detektion · Schutz · Aktion, wie im Eulenkodex"],[1,"Erkennen · Absichern · Handeln"]]},
+  {k:"Die Ampel ordnet ein", v:[[0,"die Handlungsoptionen"],[2,"die Merkmale der Situation"]]},
+  {k:"Die Rückmeldung hängt an", v:[[0,"der gewählten Handlungsoption"],[4,"dem Entscheidungspunkt"]]},
+  {k:"Kontaktpersonen", v:[[0,"drei Eskalationsebenen"],[3,"vereinsintern (F08) und extern (F09)"]]},
+  {k:"Daten der Nutzenden", v:[[0,"pseudonymes Profil, Vergleich pro Trainerteam"],[4,"keine Konten, Daten auf dem Gerät, Vergleich im ganzen Verein"]]},
+  {k:"Strukturmodell", v:[[0,"erster Entwurf"],[2,"Domänenmodell mit 16 Klassen"],[4,"ohne Nutzerprofil und Trainerteam"],[5,"konzeptionelles Klassendiagramm, 13 Klassen"]]}
+];

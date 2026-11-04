@@ -7,16 +7,8 @@ const reqChip = id => `<button type="button" class="chip req" data-req="${id}" t
 const LETTERS = ["A","B","C"];
 const LV = {ok:["unbedenklich","var(--ok)"], warn:["klärungsbedürftig","var(--warn)"], crit:["grenzverletzend","var(--crit)"]};
 
-/* ---------- Kapitelbalken ---------- */
-function chapters(){
-  const bar = $("#chbar"), leg = $("#chlegend");
-  bar.innerHTML = CHAPTERS.map(c => `<a href="${c.href}" style="flex:${c.pages};background:color-mix(in srgb,${c.c} 22%,var(--surface))" title="Kapitel ${c.n}: ${esc(c.t)} (${c.p})">${c.n}${c.pages>=7?`<span>${esc(c.t)}</span>`:""}</a>`).join("");
-  leg.innerHTML = CHAPTERS.map(c => `<div><b>${c.p}</b><span>${c.n} ${esc(c.t)}</span></div>`).join("");
-}
-
 /* ---------- Grundfunktionen, Stakeholder, Nutzungsszenario ---------- */
 function concept(){
-  $("#gfs").innerHTML = GFS.map(g => `<article class="card gf"><span class="no">GF ${g.n}</span><h4>${esc(g.t)}</h4><p>${esc(g.d)}</p><div class="chips">${g.r.map(reqChip).join("")}</div></article>`).join("");
   $("#stake").innerHTML = STAKE.map(col => `<div class="stake-col ${col.cls}"><header><b>${col.lvl}</b><span class="label">${col.note}</span></header>${col.roles.map(r => `<div class="card role"><h4>${esc(r.t)}</h4><p>${esc(r.i)}</p><p class="why">${esc(r.e)}</p></div>`).join("")}</div>`).join("");
   $("#story").innerHTML = STORY.map(s => `<li><span class="when">${esc(s.w)}</span><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>${s.gf?`<span class="gftag gf-tag">${s.gf}</span>`:""}</li>`).join("");
   $("#stories").innerHTML = STORIES.map(u => `<article class="us"><span class="id">${u.id}</span>
@@ -365,6 +357,8 @@ function sourcesInit(){
   });
 }
 
+/*@@INTERACTIVE@@*/
+
 /* ---------- Navigation ---------- */
 function navSpy(){
   const links = $$("#navlist a"); const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
@@ -375,5 +369,5 @@ function navSpy(){
   $$("section.sec").forEach(s => io.observe(s));
 }
 
-chapters(); concept(); reqFilters(); reqList(); reqEvents(); cdInit(); inventory(); playerInit(); sourcesInit(); navSpy();
+concept(); interactiveInit(); reqFilters(); reqList(); reqEvents(); cdInit(); inventory(); playerInit(); sourcesInit(); navSpy();
 })();
